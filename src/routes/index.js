@@ -1,14 +1,14 @@
-const { Hono } = require("hono");
-const { html } = require("hono/html");
-const layout = require("../layout");
+const { Hono } = require('hono');
+const { html } = require('hono/html');
+const layout = require('../layout');
 
 const app = new Hono();
 
-app.get("/", (c) => {
-  const session = c.get("session");
+app.get('/', (c) => {
+  const session = c.get('session');
   return c.html(
     layout(
-      "Home",
+      'Home',
       html`
         <h1>Hello Hono!</h1>
         ${session.user
@@ -25,6 +25,7 @@ app.get("/", (c) => {
             `}
         <div id="block" class="block"></div>
         <button id="scaling-button">拡大縮小</button>
+        <button id="moving-button">移動</button>
         <div id="root"></div>
       `,
     ),
